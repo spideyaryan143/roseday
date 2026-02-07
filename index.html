@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Rose Day Paaro 🌹❤️</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@500&display=swap');
+
+    body {
+      margin: 0;
+      font-family: 'Quicksand', sans-serif;
+      background: linear-gradient(to bottom, #ffe4ec, #ffd6e0);
+      text-align: center;
+      overflow-x: hidden;
+      min-height: 100vh;
+      color: #333;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 40px auto;
+      background: rgba(255, 255, 255, 0.96);
+      padding: 35px;
+      border-radius: 20px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+      position: relative;
+      z-index: 10;
+    }
+
+    h1 {
+      color: #c1121f;
+      font-size: 2.8rem;
+      margin: 0 0 10px;
+    }
+
+    .subtitle {
+      color: #9d0208;
+      font-size: 1.4rem;
+      margin: 0 0 30px;
+    }
+
+    .roses {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 20px;
+      margin: 30px 0;
+    }
+
+    .roses img {
+      width: 100%;
+      border-radius: 16px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+      transition: transform 0.35s ease;
+    }
+
+    .question {
+      font-size: 2rem;
+      color: #c1121f;
+      margin: 40px 0 25px;
+      font-weight: bold;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      min-height: 70px; /* Space reserved for buttons */
+    }
+
+    .btn {
+      padding: 16px 60px;
+      font-size: 1.4rem;
+      font-weight: bold;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .yes-btn { background: #c1121f; color: white; }
+    .no-btn { background: #6b7280; color: white; }
+
+    /* Success Page Styles */
+    #success-screen {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(to bottom, #ffe4ec, #ffd6e0);
+      z-index: 100;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+
+    .thank-you-msg {
+      font-family: 'Dancing Script', cursive;
+      font-size: 3.5rem;
+      color: #c1121f;
+      padding: 20px;
+      z-index: 101;
+      animation: heartBeat 1.5s infinite;
+    }
+
+    @keyframes heartBeat {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+
+    /* Heart Rain Animation */
+    .heart {
+      position: fixed;
+      top: -10px;
+      font-size: 20px;
+      color: #ff4d6d;
+      user-select: none;
+      z-index: 99;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      to { transform: translateY(105vh) rotate(360deg); }
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <div id="main-content" class="container">
+    <h1>Happy Rose Day, Paaro! 🌹❤️</h1>
+    <p class="subtitle">Just for you, my favorite person 💕</p>
+
+    <div class="roses">
+      <img src="https://i2.pickpik.com/photos/77/961/143/rose-flower-red-blossom-preview.jpg" alt="Rose">
+      <img src="https://images.ctfassets.net/3fc4d4qtiiuc/6adwbmnucPaKsUZLCamS5l/ccf6383ee31cb73dea7e0c8122cd7de9/2375661.jpg" alt="Rose">
+      <img src="https://asset.bloomnation.com/c_pad,d_vendor:global:catalog:product:image.png,f_auto,fl_preserve_transparency,q_auto/v1709112739/vendor/5847/catalog/product/2/0/20210205022714_file_601cad02bb61f_601cada9c4278..jpg" alt="Rose">
+    </div>
+
+    <div class="question">Do you love me? 😳❤️</div>
+
+    <div class="buttons">
+      <button class="btn yes-btn" onclick="showSuccess()">Yes</button>
+      <button class="btn no-btn" id="noButton" onclick="noClicked()">No</button>
+    </div>
+  </div>
+
+  <div id="success-screen">
+    <div class="thank-you-msg">
+      THANKKKYOUUUUU 💕💝 SOO MUCHHH<br>
+      I TOO LOVE YOU SOO MUCHH 🫶
+    </div>
+  </div>
+
+  <script>
+    function noClicked() {
+      document.getElementById("noButton").classList.add("hidden");
+    }
+
+    function showSuccess() {
+      document.getElementById("main-content").style.display = "none";
+      document.getElementById("success-screen").style.display = "flex";
+      startHeartRain();
+    }
+
+    function startHeartRain() {
+      const heartsContainer = document.getElementById("success-screen");
+      const heartSymbols = ['❤️', '💖', '💕', '💗', '🌹'];
+      
+      setInterval(() => {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+        heart.style.opacity = Math.random();
+        
+        heartsContainer.appendChild(heart);
+
+        setTimeout(() => {
+          heart.remove();
+        }, 5000);
+      }, 150);
+    }
+  </script>
+
+</body>
+</html>
